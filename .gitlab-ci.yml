@@ -1,0 +1,44 @@
+stages:
+  - install
+  - lint
+  - test
+
+default:
+  image: php:8.3
+
+cache:
+  paths:
+    - vendor/
+
+install_dependencies:
+  stage: install
+  script:
+    - apt-get update && apt-get install -y git unzip libzip-dev sqlite3 libsqlite3-dev
+    - docker-php-ext-install zip pdo_sqlite
+    - curl -sS https://getcomposer.org/installer | php
+    - mv composer.phar /usr/local/bin/composer
+    - composer install --no-interaction --prefer-dist
+  artifacts:
+    paths:
+      - vendor/
+
+lint:
+  stage: lint
+  dependencies:
+    - install_dependencies
+  script:
+    - composer lint
+
+test:
+  stage: test
+  variables:
+    DB_CONNECTION: sqlite
+    DB_DATABASE: ":memory:"
+    APP_ENV: testing
+  dependencies:
+    - install_dependencies
+  script:
+    - cp .env.example .env
+    - php artisan key:generate
+    - php artisan migrate:fresh --seed
+    - composer test
