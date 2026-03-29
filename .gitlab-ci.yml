@@ -14,7 +14,7 @@ install_dependencies:
   stage: install
   script:
     - apt-get update && apt-get install -y git unzip libzip-dev libicu-dev sqlite3 libsqlite3-dev
-    - docker-php-ext-install zip pdo_sqlite
+    - docker-php-ext-install zip intl pdo_sqlite
     - curl -sS https://getcomposer.org/installer | php
     - mv composer.phar /usr/local/bin/composer
     - composer install --no-interaction --prefer-dist
