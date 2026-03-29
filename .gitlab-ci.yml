@@ -4,7 +4,7 @@ stages:
   - test
 
 default:
-  image: php:8.3
+  image: php:8.4
 
 cache:
   paths:
@@ -13,7 +13,7 @@ cache:
 install_dependencies:
   stage: install
   script:
-    - apt-get update && apt-get install -y git unzip libzip-dev sqlite3 libsqlite3-dev
+    - apt-get update && apt-get install -y git unzip libzip-dev libicu-dev sqlite3 libsqlite3-dev
     - docker-php-ext-install zip pdo_sqlite
     - curl -sS https://getcomposer.org/installer | php
     - mv composer.phar /usr/local/bin/composer

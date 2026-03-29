@@ -7,7 +7,7 @@ It consists of a public-facing website and an admin panel built with Filament to
 ---
 
 ## Tech Stack
-- **Backend:** Laravel (PHP 8.3)
+- **Backend:** Laravel (PHP 8.4)
 - **Templating:** Blade
 - **Admin Panel:** Filament
 - **Styling:** Pure CSS
