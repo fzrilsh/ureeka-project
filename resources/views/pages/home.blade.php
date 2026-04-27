@@ -121,9 +121,7 @@
                             if (entry.isIntersecting) {
                                 window.anime.animate(entry.target, {
                                     opacity: [0, 1],
-                                    translateY: [40,
-                                        0
-                                    ],
+                                    translateY: [40, 0],
                                     ease: 'outExpo',
                                     duration: 1000
                                 });
@@ -219,19 +217,19 @@
                         entries.forEach(entry => {
                             if (entry.isIntersecting) {
                                 const el = entry.target;
-    
+
                                 const tl = window.anime.createTimeline({
                                     defaults: {
                                         ease: 'outBack',
                                         duration: 800
                                     }
                                 });
-    
+
                                 const title = el.querySelector('.division-title');
                                 const leaders = el.querySelectorAll('.leader-card');
                                 const line = el.querySelector('.connector-line');
                                 const staffs = el.querySelectorAll('.staff-card');
-    
+
                                 if (title) {
                                     tl.add(title, {
                                         opacity: [0, 1],
@@ -260,7 +258,7 @@
                                         delay: window.anime.stagger(100)
                                     }, '-=400');
                                 }
-    
+
                                 divObserver.unobserve(el);
                             }
                         });
@@ -275,36 +273,36 @@
                     const achievementsObserver = new IntersectionObserver((entries) => {
                         entries.forEach(entry => {
                             if (entry.isIntersecting) {
-    
+
                                 const tl = window.anime.createTimeline({
                                     defaults: {
                                         ease: 'outExpo',
                                         duration: 1000
                                     }
                                 });
-    
+
                                 tl.add('.achievements-title', {
                                         opacity: [0, 1],
                                         translateY: [-30, 0]
                                     }, 0)
-    
+
                                     .add('.achievements-desc', {
                                         opacity: [0, 1],
                                         translateY: [20, 0]
                                     }, '-=700')
-    
+
                                     .add('.achievements-btn', {
                                         opacity: [0, 1],
                                         translateX: [30, 0]
                                     }, '-=800')
-    
+
                                     .add('.achievement-card', {
                                         opacity: [0, 1],
                                         translateY: [40, 0],
                                         scale: [0.95, 1],
                                         delay: window.anime.stagger(150)
                                     }, '-=500');
-    
+
                                 achievementsObserver.unobserve(entry.target);
                             }
                         });
