@@ -6,7 +6,6 @@ use App\Models\Achievement;
 use App\Models\Division;
 use App\Models\News;
 use App\Models\Partner;
-use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {

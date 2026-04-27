@@ -3,9 +3,7 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\DivisionResource\Pages;
-use App\Filament\Resources\DivisionResource\RelationManagers;
 use App\Models\Division;
-use Filament\Forms;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -14,8 +12,6 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class DivisionResource extends Resource
 {
@@ -45,7 +41,7 @@ class DivisionResource extends Resource
                         ->numeric()
                         ->default(1)
                         ->required()
-                        ->helperText('Urutan kedalaman (1, 2, dst)')
+                        ->helperText('Urutan kedalaman (1, 2, dst)'),
                 ])->columns(2),
             ]);
     }
@@ -68,7 +64,7 @@ class DivisionResource extends Resource
                     ->alignCenter(),
                 TextColumn::make('members_count')
                     ->counts('members')
-                    ->label('Total Members')
+                    ->label('Total Members'),
             ])
             ->filters([
                 //

@@ -4,9 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Enums\NewsStatus;
 use App\Filament\Resources\NewsResource\Pages;
-use App\Filament\Resources\NewsResource\RelationManagers;
 use App\Models\News;
-use Filament\Forms;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Group;
 use Filament\Forms\Components\RichEditor;
@@ -21,8 +19,6 @@ use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Str;
 
 class NewsResource extends Resource
@@ -43,7 +39,7 @@ class NewsResource extends Resource
                             ->required()
                             ->maxLength(255)
                             ->live(onBlur: true)
-                            ->afterStateUpdated(fn(string $operation, $state, Set $set) => $operation === 'create' ? $set('slug', Str::slug($state)) : null),
+                            ->afterStateUpdated(fn (string $operation, $state, Set $set) => $operation === 'create' ? $set('slug', Str::slug($state)) : null),
                         TextInput::make('slug')
                             ->required()
                             ->unique(ignoreRecord: true)
@@ -67,7 +63,7 @@ class NewsResource extends Resource
                                 TextInput::make('title')
                                     ->required()
                                     ->live(onBlur: true)
-                                    ->afterStateUpdated(fn($state, Set $set) => $set('slug', Str::slug($state))),
+                                    ->afterStateUpdated(fn ($state, Set $set) => $set('slug', Str::slug($state))),
                                 TextInput::make('slug')->required(),
                             ])
                             ->searchable()

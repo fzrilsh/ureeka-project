@@ -15,14 +15,16 @@ class News extends Model
     protected $guarded = ['id'];
 
     protected $casts = [
-        'status' => NewsStatus::class
+        'status' => NewsStatus::class,
     ];
 
-    public function category(): BelongsTo {
+    public function category(): BelongsTo
+    {
         return $this->belongsTo(NewsCategory::class, 'category_id');
     }
 
-    public function authors(): BelongsToMany {
+    public function authors(): BelongsToMany
+    {
         return $this->belongsToMany(Member::class, 'news_member');
     }
 }

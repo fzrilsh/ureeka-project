@@ -3,9 +3,7 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\MemberResource\Pages;
-use App\Filament\Resources\MemberResource\RelationManagers;
 use App\Models\Member;
-use Filament\Forms;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Group;
@@ -23,11 +21,7 @@ use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Symfony\Component\Clock\DatePoint;
-
-use function Symfony\Component\Clock\now;
 
 class MemberResource extends Resource
 {
@@ -92,7 +86,7 @@ class MemberResource extends Resource
                             ->default(true)
                             ->inline(false),
                         DatePicker::make('join_date')
-                            ->default(fn() => (new DatePoint())->format('Y-m-d'))
+                            ->default(fn () => (new DatePoint)->format('Y-m-d'))
                             ->required(),
                     ]),
                 ])->columnSpan(['lg' => 1]),

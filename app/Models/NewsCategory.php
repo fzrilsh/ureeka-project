@@ -12,7 +12,8 @@ class NewsCategory extends Model
 
     protected $guarded = ['id'];
 
-    public function news(): HasMany {
+    public function news(): HasMany
+    {
         return $this->hasMany(News::class, 'category_id');
     }
 }

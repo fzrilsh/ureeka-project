@@ -13,10 +13,11 @@ class Achievement extends Model
     protected $guarded = ['id'];
 
     protected $casts = [
-        'date' => 'date'
+        'date' => 'date',
     ];
 
-    public function members(): BelongsToMany {
+    public function members(): BelongsToMany
+    {
         return $this->belongsToMany(Member::class);
     }
 }

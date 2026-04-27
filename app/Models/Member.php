@@ -17,18 +17,21 @@ class Member extends Model
         'is_leader' => 'boolean',
         'is_active' => 'boolean',
         'social_links' => 'array',
-        'join_date' => 'datetime'
+        'join_date' => 'datetime',
     ];
 
-    public function division(): BelongsTo {
+    public function division(): BelongsTo
+    {
         return $this->belongsTo(Division::class);
     }
 
-    public function achievements(): BelongsToMany {
+    public function achievements(): BelongsToMany
+    {
         return $this->belongsToMany(Achievement::class);
     }
 
-    public function news(): BelongsToMany {
+    public function news(): BelongsToMany
+    {
         return $this->belongsToMany(News::class);
     }
 }

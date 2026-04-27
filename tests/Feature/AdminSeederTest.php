@@ -9,15 +9,17 @@ use Tests\TestCase;
 class AdminSeederTest extends TestCase
 {
     use RefreshDatabase;
+
     protected $seed = true;
+
     protected $seeder = FilamentAdminSeeder::class;
-    
+
     public function test_admin_seeder_works_correctly(): void
     {
         $this->assertDatabaseHas('admins', [
             'email' => 'softwaredevelopment@ureeka.club',
         ]);
-        
+
         $this->assertDatabaseCount('admins', 1);
     }
 }

@@ -3,9 +3,7 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\PartnerResource\Pages;
-use App\Filament\Resources\PartnerResource\RelationManagers;
 use App\Models\Partner;
-use Filament\Forms;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Section;
@@ -18,9 +16,6 @@ use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Symfony\Component\Mime\Header\MailboxListHeader;
 
 class PartnerResource extends Resource
 {
@@ -49,7 +44,7 @@ class PartnerResource extends Resource
                         ->label('Partnership End')
                         ->helperText('Kosongkan jika kontrak berjalan selamanya (Ongoing)'),
                     Toggle::make('is_active')
-                        ->default(true)
+                        ->default(true),
                 ])->columns(2),
             ]);
     }
@@ -72,7 +67,7 @@ class PartnerResource extends Resource
                     ->date()
                     ->placeholder('Ongoing')
                     ->badge()
-                    ->color(fn($state) => $state == null ? 'success' : 'gray'),
+                    ->color(fn ($state) => $state == null ? 'success' : 'gray'),
                 ToggleColumn::make('is_active'),
             ])
             ->filters([

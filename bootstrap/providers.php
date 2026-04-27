@@ -1,6 +1,9 @@
 <?php
 
+use App\Providers\AppServiceProvider;
+use App\Providers\Filament\UreekaCoreTeamAdminPanelProvider;
+
 return [
-    App\Providers\AppServiceProvider::class,
-    App\Providers\Filament\UreekaCoreTeamAdminPanelProvider::class,
+    AppServiceProvider::class,
+    UreekaCoreTeamAdminPanelProvider::class,
 ];
