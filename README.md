@@ -49,10 +49,42 @@ php artisan key:generate
 php artisan migrate --seed
 ```
 
-### Running the Project
+### Running the Project Native
 
 ```bash
+# Run Laravel server
 php artisan serve
+
+# Run Vite for frontend assets compilation
+npm run dev
+```
+
+---
+
+## Docker Setup
+
+Using Docker ensures a consistent development environment across the team and prevents architecture-related issues, especially for **macOS Apple Silicon (ARM64)** users. 
+
+> **⚠️ IMPORTANT WARNING FOR ARM USERS:** > Packages with binary dependencies (like `sharp` used by Vite/Filament) must be installed inside the same OS architecture where they will run. **Always run `npm install`, `composer install`, and `php artisan` commands from inside the Docker container**, not from your native Mac terminal.
+
+### Running with Docker
+
+Update your `.env` database host to point to the Docker container (unless using Supabase URL):
+```env
+DB_CONNECTION=pgsql
+DB_HOST=db
+DB_PORT=5432
+```
+
+Build and run the containers:
+```bash
+docker-compose up -d --build
+```
+
+Execute migrations and Vite inside the container:
+```bash
+docker-compose exec app php artisan migrate:fresh --seed
+docker-compose exec app npm run dev
 ```
 
 ---
@@ -181,5 +213,4 @@ CI configuration is defined in `.gitlab-ci.yml`.
 ---
 
 ## Notes
-- This repository serves as the **starter kit and foundation** for the Ureeka Platform.
 - Future development will expand features and improve system capabilities.
