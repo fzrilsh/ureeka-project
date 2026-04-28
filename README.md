@@ -74,6 +74,9 @@ Update your `.env` database host to point to the Docker container (unless using 
 DB_CONNECTION=pgsql
 DB_HOST=db
 DB_PORT=5432
+DB_DATABASE=ureeka
+DB_USERNAME=postgres
+DB_PASSWORD=password
 ```
 
 Build and run the containers:
