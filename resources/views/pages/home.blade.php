@@ -11,9 +11,9 @@
 
     <x-sections.news :latestNews="$latestNews" :popularNews="$popularNews" />
 
-    <x-sections.members :divisions="$divisions" />
-
     <x-sections.achievements :achievements="$achievements" />
+    
+    <x-sections.members :divisions="$divisions" />
 
     <x-sections.footer />
 
