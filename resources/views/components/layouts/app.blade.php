@@ -47,9 +47,10 @@
     <main class="w-full">
         {{ $slot }}
 
-        <x-sections.footer />
     </main>
-
+    
+    <x-sections.footer />
+    
     {{ $scripts ?? '' }}
 </body>
 
