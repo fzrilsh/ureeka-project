@@ -87,7 +87,7 @@ docker-compose up -d --build
 Execute migrations and Vite inside the container:
 ```bash
 docker-compose exec app php artisan migrate:fresh --seed
-docker-compose exec app npm run dev
+docker-compose exec app npm run build
 ```
 
 ---
