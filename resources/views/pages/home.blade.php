@@ -15,8 +15,6 @@
     
     <x-sections.members :divisions="$divisions" />
 
-    <x-sections.footer />
-
     <x-slot:scripts>
         <script>
             document.addEventListener('DOMContentLoaded', () => {
