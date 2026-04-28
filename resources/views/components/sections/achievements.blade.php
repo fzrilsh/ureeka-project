@@ -22,7 +22,8 @@
                     </p>
                 </div>
 
-                <button
+                <a
+                    href="{{ route('achievements.index') }}"
                     class="achievements-btn opacity-0 shrink-0 text-ureeka-purple-900 font-bold hover:text-ureeka-orange transition-colors flex items-center gap-2 group">
                     View All Records
                     <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none"
@@ -31,7 +32,7 @@
                             d="M17 8l4 4m0 0l-4 4m4-4H3">
                         </path>
                     </svg>
-                </button>
+                </a>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
