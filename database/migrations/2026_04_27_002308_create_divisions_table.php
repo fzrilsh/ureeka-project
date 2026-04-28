@@ -13,10 +13,14 @@ return new class extends Migration
     {
         Schema::create('divisions', function (Blueprint $table) {
             $table->uuid('id')->primary();
+            $table->foreignUuid('parent_id')->nullable();
             $table->string('name');
-            $table->foreignId('parent_id')->nullable()->constrained('divisions')->nullOnDelete();
             $table->integer('level')->default(1);
             $table->timestampsTz();
+        });
+
+        Schema::table('divisions', function (Blueprint $table) {
+            $table->foreign('parent_id')->references('id')->on('divisions')->nullOnDelete();
         });
     }
 
