@@ -53,11 +53,25 @@ class AchievementResource extends Resource
                     Textarea::make('description')
                         ->rows(4)
                         ->columnSpanFull(),
-                    // FileUpload::make('image_path')
-                    //     ->image()
-                    //     ->imageEditor()
-                    //     ->directory('achievements-photo')
-                    //     ->columnSpanFull(),
+                    Select::make('level')
+                        ->options([
+                            'international' => 'International Level',
+                            'national' => 'National Level',
+                            'regional' => 'Regional Level',
+                            'local' => 'Local / University Level',
+                        ])
+                        ->required()
+                        ->default('national')
+                        ->label('Tingkat Kompetisi'),
+                    TextInput::make('category')
+                        ->placeholder('Contoh: Web Technologies')
+                        ->maxLength(255)
+                        ->label('Kategori Lomba'),
+                    TextInput::make('event_url')
+                        ->url()
+                        ->placeholder('https://worldskills.org')
+                        ->maxLength(255)
+                        ->label('Link Website Resmi (Opsional)'),
                 ])->columns(2),
             ]);
     }
@@ -66,9 +80,6 @@ class AchievementResource extends Resource
     {
         return $table
             ->columns([
-                // ImageColumn::make('image_path')
-                //     ->label('Image')
-                //     ->square(),
                 TextColumn::make('title')
                     ->searchable()
                     ->weight('bold'),
@@ -82,6 +93,20 @@ class AchievementResource extends Resource
                     ->counts('members')
                     ->label('Awardees')
                     ->badge(),
+                TextColumn::make('level')
+                    ->badge()
+                    ->color(fn(string $state): string => match ($state) {
+                        'international' => 'info',
+                        'national' => 'danger',
+                        'regional' => 'success',
+                        'local' => 'gray',
+                        default => 'primary',
+                    })
+                    ->formatStateUsing(fn(string $state): string => ucfirst($state))
+                    ->searchable(),
+                TextColumn::make('category')
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: false),
             ])
             ->filters([
                 //
