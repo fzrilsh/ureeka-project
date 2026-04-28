@@ -19,7 +19,7 @@
                     </h4>
                 </div>
 
-                <h4 class="text-white font-bold mb-3 text-base">Alamat</h4>
+                <h4 class="text-white font-bold mb-3 text-base">Address</h4>
                 <p class="text-slate-400 font-medium leading-relaxed text-wrap max-w-xs">
                     BINUS University<br>
                     Jl. Raya Kb. Jeruk No.27, RT.1/RW.9, Kemanggisan, Kec. Palmerah, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11530
@@ -27,7 +27,7 @@
             </div>
 
             <div class="md:col-span-2">
-                <h4 class="text-slate-400 mb-6 font-medium">Situs Utama</h4>
+                <h4 class="text-slate-400 mb-6 font-medium">Main Site</h4>
                 <ul class="space-y-4 font-bold text-white">
                     <li><a href="#news" class="hover:text-ureeka-yellow transition-colors">News</a></li>
                     <li><a href="#members" class="hover:text-ureeka-yellow transition-colors">Members</a></li>
@@ -36,7 +36,7 @@
             </div>
 
             <div class="md:col-span-2">
-                <h4 class="text-slate-400 mb-6 font-medium">Pusat Komunitas</h4>
+                <h4 class="text-slate-400 mb-6 font-medium">Community Center</h4>
                 <ul class="space-y-4 font-bold text-white">
                     <li><a href="#" class="hover:text-ureeka-yellow transition-colors">Events & Workshops</a></li>
                     <li><a href="#" class="hover:text-ureeka-yellow transition-colors">Gallery</a></li>
@@ -44,10 +44,10 @@
             </div>
 
             <div class="md:col-span-3">
-                <h4 class="text-slate-400 mb-6 font-medium">Tautan Lainnya</h4>
+                <h4 class="text-slate-400 mb-6 font-medium">Other Links</h4>
                 <ul class="space-y-4 font-bold text-white">
                     <li><a href="#" class="hover:text-ureeka-yellow transition-colors">Join UREEKA</a></li>
-                    <li><a href="#" class="hover:text-ureeka-yellow transition-colors">Hubungan Partner</a></li>
+                    <li><a href="#" class="hover:text-ureeka-yellow transition-colors">Partner Relationship</a></li>
                     <li><a href="#" class="hover:text-ureeka-yellow transition-colors">FAQ</a></li>
                 </ul>
             </div>
