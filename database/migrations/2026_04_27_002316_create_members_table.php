@@ -19,7 +19,7 @@ return new class extends Migration
             $table->boolean('is_leader')->default(false);
             $table->string('photo_path')->nullable();
             $table->text('bio')->nullable();
-            $table->json('social_links')->nullable();
+            $table->jsonb('social_links')->nullable();
             $table->timestampTz('join_date')->useCurrent();
             $table->boolean('is_active')->default(true)->index();
             $table->timestampsTz();
