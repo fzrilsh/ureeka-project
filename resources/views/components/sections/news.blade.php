@@ -105,7 +105,7 @@
             @endif
 
             <div class="text-center pt-8">
-                <a href="#"
+                <a href="{{ route('news.index') }}"
                     class="news-btn opacity-0 inline-flex items-center justify-center gap-2 px-8 py-4 bg-white border-2 border-ureeka-purple-900 text-ureeka-purple-900 hover:bg-ureeka-purple-900 hover:text-white rounded-full font-bold text-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
                     See All Stories
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
