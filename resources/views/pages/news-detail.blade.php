@@ -35,7 +35,6 @@
                         <span class="text-white text-sm font-bold">
                             {{ $article->authors->pluck('name')->join(', ', ' & ') }}
                         </span>
-                        <span class="text-slate-400 text-xs tracking-wider uppercase">Punggawa UREEKA</span>
                     </div>
                 </div>
 
