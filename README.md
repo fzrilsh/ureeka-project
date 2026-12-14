@@ -5,8 +5,7 @@ Ureeka Platform is the public website and content management system for UREEKA, 
 ## Features
 
 ### Public Website
-- **Home (`/`):** Hero banner, active partners marquee, About Us, Vision and Mission, latest and featured news cards, division-based member directory, and recent achievements.
-- **Members (`/members`):** Division directory of active leaders and staff with keyword search (name or role) and division filter.
+- **Home (`/`):** Hero banner, active partners marquee, About Us, Vision and Mission, latest and featured news cards, division-based member directory (`#members`), and recent achievements.
 - **Achievements (`/achievements`):** Paginated competition archive with search by title, description, or awardee name, plus filters for competition level and year.
 - **News (`/news` and `/news/{slug}`):** Paginated article index with keyword search, category filtering, article detail view, and related stories.
 
@@ -36,7 +35,7 @@ Ureeka Platform is the public website and content management system for UREEKA, 
 app/
 ├── Enums/                  # AchievementLevel, NewsStatus
 ├── Filament/Resources/     # Admin CRUD resources for all entities
-├── Http/Controllers/       # HomeController, MemberController, AchievementController, NewsController
+├── Http/Controllers/       # HomeController, AchievementController, NewsController
 ├── Models/                 # Eloquent models with UUID keys and query scopes
 └── Providers/              # App and Filament panel providers
 database/

@@ -7,7 +7,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
-- Dedicated `/members` directory route, `MemberController`, and `pages/members.blade.php` view with search and division filters.
 - `AchievementLevel` backed enum implementing Filament `HasColor` and `HasLabel` with Tailwind badge helper classes.
 - `scopePublished()` on `News` and `scopeActive()` on `Member` and `Partner`.
 - Feature tests in `tests/Feature/PublicPagesTest.php` covering home, achievements filtering, news filtering, and draft access restrictions, plus seeder idempotency coverage in `tests/Feature/AdminSeederTest.php`.

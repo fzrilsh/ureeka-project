@@ -91,8 +91,9 @@ class PublicPagesTest extends TestCase
 
         $response->assertOk()
             ->assertSee(route('news.index'), false)
-            ->assertSee(route('members.index'), false)
+            ->assertSee(route('home').'#members', false)
             ->assertSee(route('achievements.index'), false)
+            ->assertDontSee('/ureeka-core-team-admin', false)
             ->assertSee('Active Partner')
             ->assertDontSee('Inactive Partner')
             ->assertSee('Jane Doe')
@@ -100,57 +101,6 @@ class PublicPagesTest extends TestCase
             ->assertSee('National Coding Challenge')
             ->assertSee('Published Community Update')
             ->assertDontSee('Hidden Draft Article');
-    }
-
-    public function test_members_page_supports_search_and_division_filters(): void
-    {
-        $engineering = Division::create([
-            'name' => 'Software Development',
-            'level' => 1,
-        ]);
-
-        $design = Division::create([
-            'name' => 'UI/UX Design',
-            'level' => 2,
-        ]);
-
-        Member::create([
-            'division_id' => $engineering->id,
-            'name' => 'Jane Doe',
-            'role' => 'Lead Developer',
-            'is_leader' => true,
-            'is_active' => true,
-            'join_date' => now()->subMonth(),
-        ]);
-
-        Member::create([
-            'division_id' => $design->id,
-            'name' => 'Sam Taylor',
-            'role' => 'Product Designer',
-            'is_leader' => false,
-            'is_active' => true,
-            'join_date' => now()->subMonth(),
-        ]);
-
-        Member::create([
-            'division_id' => $engineering->id,
-            'name' => 'Inactive Member',
-            'role' => 'Former Member',
-            'is_leader' => false,
-            'is_active' => false,
-            'join_date' => now()->subYear(),
-        ]);
-
-        $this->get('/members')
-            ->assertOk()
-            ->assertSee('Jane Doe')
-            ->assertSee('Sam Taylor')
-            ->assertDontSee('Inactive Member');
-
-        $this->get("/members?search=Jane&division={$engineering->id}")
-            ->assertOk()
-            ->assertSee('Jane Doe')
-            ->assertDontSee('Sam Taylor');
     }
 
     public function test_achievements_page_supports_search_level_and_year_filters(): void

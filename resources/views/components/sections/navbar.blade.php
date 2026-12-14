@@ -9,8 +9,8 @@
             <a href="{{ route('news.index') }}"
                 class="{{ request()->routeIs('news.*') ? 'text-ureeka-orange' : 'hover:text-ureeka-orange' }} transition-colors duration-300">News</a>
             <div class="hidden md:block w-px h-6 bg-ureeka-purple-700/20"></div>
-            <a href="{{ route('members.index') }}"
-                class="{{ request()->routeIs('members.*') ? 'text-ureeka-orange' : 'hover:text-ureeka-orange' }} transition-colors duration-300">Members</a>
+            <a href="{{ route('home') }}#members"
+                class="hover:text-ureeka-orange transition-colors duration-300">Members</a>
             <div class="hidden md:block w-px h-6 bg-ureeka-purple-700/20"></div>
             <a href="{{ route('achievements.index') }}"
                 class="{{ request()->routeIs('achievements.*') ? 'text-ureeka-orange' : 'hover:text-ureeka-orange' }} transition-colors duration-300">Achievements</a>

@@ -23,7 +23,7 @@
             News
         </a>
         <div class="hero-stat opacity-0 hidden md:block w-px h-8 bg-ureeka-purple-700/80"></div>
-        <a href="{{ route('members.index') }}"
+        <a href="#members"
             class="hero-stat opacity-0 text-center rounded-3xl bg-transparent px-5 py-1 transition duration-300 hover:-translate-y-1 hover:text-ureeka-yellow ease-in-out cursor-pointer">
             Members
         </a>

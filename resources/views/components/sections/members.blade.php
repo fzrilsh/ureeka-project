@@ -1,23 +1,23 @@
 @props(['divisions'])
 
-@if ($divisions->isNotEmpty())
-    <section id="members" class="py-24 relative bg-ureeka-purple-900 overflow-hidden">
-        <div
-            class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-ureeka-purple-700/50 via-transparent to-transparent opacity-60">
+<section id="members" class="py-24 relative bg-ureeka-purple-900 overflow-hidden">
+    <div
+        class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-ureeka-purple-700/50 via-transparent to-transparent opacity-60">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+
+        <div class="team-header opacity-0 text-center mb-20">
+            <div
+                class="bg-gradient-to-r from-ureeka-orange to-[#e66200] text-white font-extrabold text-2xl md:text-3xl px-10 py-3 rounded-xl shadow-[0_8px_30px_rgb(255,109,0,0.3)] inline-block uppercase tracking-widest mb-4">
+                Meet Our Team
+            </div>
+            <p class="text-gray-300 max-w-2xl mx-auto mt-4 text-lg">
+                The unsung heroes driving innovation and community building at UREEKA.
+            </p>
         </div>
 
-        <div class="max-w-7xl mx-auto px-6 relative z-10">
-
-            <div class="team-header opacity-0 text-center mb-20">
-                <div
-                    class="bg-gradient-to-r from-ureeka-orange to-[#e66200] text-white font-extrabold text-2xl md:text-3xl px-10 py-3 rounded-xl shadow-[0_8px_30px_rgb(255,109,0,0.3)] inline-block uppercase tracking-widest mb-4">
-                    Meet Our Team
-                </div>
-                <p class="text-gray-300 max-w-2xl mx-auto mt-4 text-lg">
-                    The unsung heroes driving innovation and community building at UREEKA.
-                </p>
-            </div>
-
+        @if ($divisions->isNotEmpty())
             <div class="space-y-24">
                 @foreach ($divisions as $division)
                     @php
@@ -160,7 +160,11 @@
                     </div>
                 @endforeach
             </div>
+        @else
+            <div class="text-center py-12 px-6 rounded-3xl bg-white/5 border border-white/10 max-w-xl mx-auto">
+                <p class="text-slate-300 font-medium">No active members listed yet.</p>
+            </div>
+        @endif
 
-        </div>
-    </section>
-@endif
+    </div>
+</section>
