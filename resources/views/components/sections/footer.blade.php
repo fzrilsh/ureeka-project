@@ -29,17 +29,17 @@
             <div class="md:col-span-3">
                 <h4 class="text-slate-400 mb-6 font-medium">Main Site</h4>
                 <ul class="space-y-4 font-bold text-white">
-                    <li><a href="{{ route('home') }}#news" class="hover:text-ureeka-yellow transition-colors">News</a></li>
-                    <li><a href="{{ route('home') }}#members" class="hover:text-ureeka-yellow transition-colors">Members</a></li>
-                    <li><a href="{{ route('home') }}#achievements" class="hover:text-ureeka-yellow transition-colors">Achievements</a></li>
+                    <li><a href="{{ route('home') }}" class="hover:text-ureeka-yellow transition-colors">Home</a></li>
+                    <li><a href="{{ route('news.index') }}" class="hover:text-ureeka-yellow transition-colors">News</a></li>
+                    <li><a href="{{ route('members.index') }}" class="hover:text-ureeka-yellow transition-colors">Members</a></li>
+                    <li><a href="{{ route('achievements.index') }}" class="hover:text-ureeka-yellow transition-colors">Achievements</a></li>
                 </ul>
             </div>
 
             <div class="md:col-span-4">
                 <h4 class="text-slate-400 mb-6 font-medium">Explore</h4>
                 <ul class="space-y-4 font-bold text-white">
-                    <li><a href="{{ route('news.index') }}" class="hover:text-ureeka-yellow transition-colors">All News</a></li>
-                    <li><a href="{{ route('achievements.index') }}" class="hover:text-ureeka-yellow transition-colors">All Achievements</a></li>
+                    <li><a href="{{ url('/ureeka-core-team-admin') }}" class="hover:text-ureeka-yellow transition-colors">Admin Panel</a></li>
                     <li><a href="https://instagram.com/ureeka_binus" target="_blank" rel="noopener noreferrer" class="hover:text-ureeka-yellow transition-colors">Instagram</a></li>
                 </ul>
             </div>

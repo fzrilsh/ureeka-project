@@ -9,11 +9,10 @@ import.meta.glob([
 
 document.addEventListener('DOMContentLoaded', () => {
     const navbar = document.getElementById('navbar');
-    if (navbar) {
-        const trigger = document.getElementById('hero-nav') ?? document.getElementById('counter');
+    const heroNav = document.getElementById('hero-nav');
+    if (navbar && heroNav) {
         const toggleNavbar = () => {
-            const threshold = trigger ? trigger.offsetTop : 120;
-            if (window.scrollY > threshold) {
+            if (window.scrollY > heroNav.offsetTop) {
                 navbar.classList.remove('-translate-y-full');
                 navbar.classList.add('translate-y-0');
             } else {

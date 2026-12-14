@@ -18,18 +18,18 @@
 
     <div id="hero-nav"
         class="relative z-10 mt-20 flex flex-wrap items-center justify-center gap-6 md:gap-12 text-sm md:text-base font-medium w-full max-w-4xl px-4 pb-10">
-        <a href="#news"
-            class="hero-stat opacity-0 text-center rounded-3xl bg-transparent px-5 py-1 transition duration-300 hover:-translate-y-1 ease-in-out cursor-pointer">
+        <a href="{{ route('news.index') }}"
+            class="hero-stat opacity-0 text-center rounded-3xl bg-transparent px-5 py-1 transition duration-300 hover:-translate-y-1 hover:text-ureeka-yellow ease-in-out cursor-pointer">
             News
         </a>
         <div class="hero-stat opacity-0 hidden md:block w-px h-8 bg-ureeka-purple-700/80"></div>
-        <a href="#members"
-            class="hero-stat opacity-0 text-center rounded-3xl bg-transparent px-5 py-1 transition duration-300 hover:-translate-y-1 ease-in-out cursor-pointer">
-            <p>Members</p>
+        <a href="{{ route('members.index') }}"
+            class="hero-stat opacity-0 text-center rounded-3xl bg-transparent px-5 py-1 transition duration-300 hover:-translate-y-1 hover:text-ureeka-yellow ease-in-out cursor-pointer">
+            Members
         </a>
         <div class="hero-stat opacity-0 hidden md:block w-px h-8 bg-ureeka-purple-700/80"></div>
-        <a href="#achievements"
-            class="hero-stat opacity-0 text-center rounded-3xl bg-transparent px-5 py-1 transition duration-300 hover:-translate-y-1 ease-in-out cursor-pointer">
+        <a href="{{ route('achievements.index') }}"
+            class="hero-stat opacity-0 text-center rounded-3xl bg-transparent px-5 py-1 transition duration-300 hover:-translate-y-1 hover:text-ureeka-yellow ease-in-out cursor-pointer">
             Achievements
         </a>
     </div>

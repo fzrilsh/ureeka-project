@@ -1,5 +1,5 @@
 <x-layouts.app>
-    <section class="py-16 bg-ureeka-purple-900 relative overflow-hidden">
+    <section class="pt-28 pb-16 bg-ureeka-purple-900 relative overflow-hidden">
         <div
             class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-ureeka-orange/10 via-transparent to-transparent opacity-70">
         </div>
