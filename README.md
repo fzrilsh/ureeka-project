@@ -1,75 +1,93 @@
 # Ureeka Platform
 
-## Overview
-Ureeka Platform is the official corporate website and content management system (CMS) for UREEKA.  
-It consists of a public-facing website and an admin panel built with Filament to manage dynamic content.
-
----
-
-## Tech Stack
-- **Backend:** Laravel (PHP 8.4)
-- **Templating:** Blade
-- **Admin Panel:** Filament
-- **Styling:** Pure CSS
-- **Database:** PostgreSQL (Supabase)
-
----
+Ureeka Platform is the public website and content management system for UREEKA, the software development community in the School of Computer Science at Bina Nusantara University. The repository includes a Blade and Tailwind CSS public site alongside a Filament 3 admin panel for managing divisions, members, news, achievements, and partners.
 
 ## Features
 
 ### Public Website
-The main website includes:
-- Hero Section
-- About Section
-- Achievements Section
-- Members Section
-- News Section
+- **Home (`/`):** Hero banner, active partners marquee, About Us, Vision and Mission, latest and featured news cards, division-based member directory, and recent achievements.
+- **Achievements (`/achievements`):** Paginated competition archive with search by title, description, or awardee name, plus filters for competition level and year.
+- **News (`/news` and `/news/{slug}`):** Paginated article index with keyword search, category filtering, article detail view, and related stories.
 
-### CMS (Filament Admin Panel)
-The admin panel allows management of:
-- Achievements
-- Members
-- News
+### Admin Panel (`/ureeka-core-team-admin`)
+- **Divisions:** Manage organizational hierarchy and depth order.
+- **Members:** Manage member profiles, roles, division assignments, leadership flags, photos, and social links.
+- **News and Categories:** Draft, publish, and archive articles with rich text content, thumbnails, categories, and multiple authors.
+- **Achievements:** Record competition results, levels, organizers, dates, and linked awardees.
+- **Partners:** Manage partner logos, contract periods, and active visibility.
 
----
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| Language | PHP 8.2+ (Docker uses PHP 8.4) |
+| Framework | Laravel 12 |
+| Admin Panel | Filament 3.2 |
+| Templating | Laravel Blade |
+| Styling | Tailwind CSS 4 |
+| Frontend Build & Motion | Vite 7, Anime.js 4 |
+| Database | PostgreSQL (Docker / production) or SQLite (local / tests) |
+| Code Style & Testing | Laravel Pint, PHPUnit 11 |
+
+## Project Structure
+
+```text
+app/
+├── Enums/                  # AchievementLevel, NewsStatus
+├── Filament/Resources/     # Admin CRUD resources for all entities
+├── Http/Controllers/       # HomeController, AchievementController, NewsController
+├── Models/                 # Eloquent models with UUID keys and query scopes
+└── Providers/              # App and Filament panel providers
+database/
+├── migrations/             # Schema definitions for admins, divisions, members, achievements, news, partners
+└── seeders/                # DatabaseSeeder and FilamentAdminSeeder
+resources/
+├── css/                    # Tailwind CSS entry and custom animations
+├── js/                     # Navbar, clipboard sharing, and scroll reveal scripts
+└── views/                  # Layouts, section components, and page templates
+routes/
+├── web.php                 # Public routes
+└── console.php             # Artisan console routes
+tests/
+└── Feature/                # Admin seeder and public route tests
+```
 
 ## Getting Started
 
-### Requirements
-- PHP 8.3+
+### Prerequisites
+- PHP 8.2 or newer with `pdo_sqlite` or `pdo_pgsql`, `mbstring`, `intl`, `gd`, and `zip` extensions
 - Composer
-- PostgreSQL (or Supabase connection)
+- Node.js 20+ and npm
+- PostgreSQL (optional if using SQLite locally)
 
-### Installation
+### Local Setup
 
 ```bash
 composer install
 cp .env.example .env
 php artisan key:generate
+php artisan storage:link
 php artisan migrate --seed
+npm install
 ```
 
-### Running the Project Native
+Start the development server and asset watcher together:
 
 ```bash
-# Run Laravel server
-php artisan serve
+composer dev
+```
 
-# Run Vite for frontend assets compilation
+Or run them in separate terminals:
+
+```bash
+php artisan serve
 npm run dev
 ```
 
----
+### Docker Setup
 
-## Docker Setup
+Update your `.env` database settings to match the PostgreSQL container (unless pointing to an external database):
 
-Using Docker ensures a consistent development environment across the team and prevents architecture-related issues, especially for **macOS Apple Silicon (ARM64)** users. 
-
-> **⚠️ IMPORTANT WARNING FOR ARM USERS:** > Packages with binary dependencies (like `sharp` used by Vite/Filament) must be installed inside the same OS architecture where they will run. **Always run `npm install`, `composer install`, and `php artisan` commands from inside the Docker container**, not from your native Mac terminal.
-
-### Running with Docker
-
-Update your `.env` database host to point to the Docker container (unless using Supabase URL):
 ```env
 DB_CONNECTION=pgsql
 DB_HOST=db
@@ -79,141 +97,75 @@ DB_USERNAME=postgres
 DB_PASSWORD=password
 ```
 
-Build and run the containers:
+Start the containers:
+
 ```bash
 docker-compose up -d --build
 ```
 
-Execute migrations and Vite inside the container:
+Run migrations, seed the admin user, and build frontend assets inside the container:
+
 ```bash
-docker-compose exec app php artisan migrate:fresh --seed
+docker-compose exec app php artisan storage:link
+docker-compose exec app php artisan migrate --seed
 docker-compose exec app npm run build
 ```
 
----
+> Note for Apple Silicon (ARM64) macOS users: packages with native binaries such as `sharp` must match the container OS architecture. Run `composer install`, `npm install`, and `php artisan` commands inside the container when developing with Docker.
 
-## Admin Access
+## Admin Panel
 
-**Filament Admin Panel URL:**  
-`/ureeka-core-team-admin`
+Access the Filament dashboard at `/ureeka-core-team-admin`.
 
-**Technician Account:**
-- Email: `softwaredevelopment@ureeka.club`
-- Password: `Ur33k4_T3chn!c14n`
-
-> This account is intended for internal development use only.
-
----
+`FilamentAdminSeeder` creates an idempotent admin account configured by environment variables (`FILAMENT_ADMIN_EMAIL` and `FILAMENT_ADMIN_PASSWORD`, falling back to the local development defaults in `database/seeders/FilamentAdminSeeder.php`). Set custom credentials in `.env` before seeding in any shared or production environment.
 
 ## Development Commands
 
-### Run Tests
-
-```bash
-composer test
-```
-
-### Lint / Code Formatting
-
-```bash
-composer lint
-```
-
----
-
-## Database Setup
-
-Run migrations and seed initial data:
-
-```bash
-php artisan migrate --seed
-```
-
----
+| Command | Description |
+| --- | --- |
+| `composer setup` | Install PHP/JS dependencies, generate app key, migrate database, and build assets |
+| `composer dev` | Run Laravel server, queue listener, Pail log tail, and Vite concurrently |
+| `composer lint` | Format PHP files with Laravel Pint |
+| `./vendor/bin/pint --test` | Check PHP code formatting without modifying files |
+| `composer test` | Clear config cache and run PHPUnit on in-memory SQLite |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Build production CSS and JS bundles |
 
 ## Naming Conventions
 
-To maintain consistency across the codebase, please follow these naming conventions:
-
-### General
-- Use **PascalCase** for class names  
-  Example: `AdminUser`, `AchievementController`
-
-- Use **camelCase** for variables and methods  
-  Example: `$userData`, `getUserProfile()`
-
----
-
-### Models
-- Use **singular form**  
-  Example: `User`, `Member`, `Achievement`
-
----
-
-### Database Tables
-- Use **plural form**  
-  Example: `users`, `members`, `achievements`
-
----
-
-### Controllers
-- Use suffix `Controller`  
-  Example: `MemberController`, `NewsController`
-
----
-
-### Filament Resources
-- Follow model naming  
-  Example: `MemberResource`, `AchievementResource`
-
----
-
-### Routes
-- Use plural naming for resources  
-  Example: `/members`, `/news`, `/achievements`
-
----
-
-### Migration Files
-- Use plural table naming  
-  Example: `create_members_table`
-
----
-
-### Variables
-- Use descriptive names  
-  ❌ `$data`  
-  ✅ `$memberList`, `$achievementData`
-
----
-
-### Notes
-Consistency is more important than preference. Always follow existing patterns in the codebase.
-
----
+| Scope | Convention | Example |
+| --- | --- | --- |
+| Classes | `PascalCase` | `AchievementController`, `MemberResource` |
+| Methods and variables | `camelCase` | `$availableYears`, `badgeClasses()` |
+| Models | Singular `PascalCase` | `Member`, `Achievement`, `NewsCategory` |
+| Database tables | Plural `snake_case` | `members`, `achievements`, `news_categories` |
+| Routes | Plural resource paths | `/achievements`, `/news`, `/news/{slug}` |
+| Migrations | Descriptive plural names | `create_members_table` |
 
 ## Continuous Integration
 
-This project uses **GitLab CI** for:
-- Dependency installation
-- Linting
-- Testing
+GitHub Actions workflows live in `.github/workflows/`:
 
-CI configuration is defined in `.gitlab-ci.yml`.
+- **CI (`.github/workflows/ci.yml`):** Runs on pushes and pull requests to `main`. Checks `composer validate --strict` and `./vendor/bin/pint --test`, executes PHPUnit against both SQLite and a PostgreSQL 15 service container, builds Vite production assets (`npm run build`), and validates the `Dockerfile` build.
+- **Security Audit (`.github/workflows/security.yml`):** Runs on pushes/pull requests to `main` and every Monday at 02:00 UTC to audit Composer dependencies (`composer audit --locked`) and production npm dependencies (`npm audit --omit=dev --audit-level=high`).
+- **Dependabot (`.github/dependabot.yml`):** Checks weekly for updates across Composer, npm, Docker, and GitHub Actions.
 
----
+## Contributing and Security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for branch, commit, and testing guidelines, [SECURITY.md](SECURITY.md) for reporting security issues, and [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## Team
 
-**UREEKA Core Software Development Team**
+UREEKA Core Software Development Team:
 
-- Fazril Syaveral Hillaby — Team Leader
-- Felicia Natania Rahardjo — Team Member
-- Rafael Bastian Narawangsa — Team Member
-- Fransisca Sherine Gunawan — Team Member
-- Jhovino Thedero — Team Member
+| Name | Role |
+| --- | --- |
+| Fazril Syaveral Hillaby | Team Leader |
+| Felicia Natania Rahardjo | Team Member |
+| Rafael Bastian Narawangsa | Team Member |
+| Fransisca Sherine Gunawan | Team Member |
+| Jhovino Thedero | Team Member |
 
----
+## License
 
-## Notes
-- Future development will expand features and improve system capabilities.
+This project is licensed under the [MIT License](LICENSE).

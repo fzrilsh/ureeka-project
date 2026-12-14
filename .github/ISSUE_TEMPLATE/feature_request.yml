@@ -1,0 +1,26 @@
+name: Feature Request
+description: Propose a new feature or improvement for Ureeka Platform.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Describe the problem or gap this change addresses.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe the intended behavior, routes, or Filament changes.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: List the conditions required for this feature to be complete.
+    validations:
+      required: false
