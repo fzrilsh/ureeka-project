@@ -4,7 +4,7 @@
 
         <div class="about-image opacity-0 w-full md:w-1/2 h-auto md:min-h-[300px] relative group">
             <div class="relative md:absolute inset-0 flex items-center justify-center text-slate-500 font-medium">
-                <img class="w-full h-[300px] md:h-full" src="{{ Vite::asset('resources/images/our.jpeg') }}" alt="">
+                <img class="w-full h-[300px] md:h-full object-cover" src="{{ Vite::asset('resources/images/our.jpeg') }}" alt="UREEKA community members">
             </div>
         </div>
 

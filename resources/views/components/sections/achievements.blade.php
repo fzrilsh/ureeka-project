@@ -52,7 +52,7 @@
                                 {{ $achievement->title }}
                             </p>
                             <p class="text-slate-500 text-sm font-medium mb-6">
-                                {{ \Carbon\Carbon::parse($achievement->date)->format('F Y') }}
+                                {{ $achievement->date->format('F Y') }}
                             </p>
                         </div>
 
@@ -69,7 +69,7 @@
                                         @endforeach
                                     </div>
                                 @else
-                                    <span class="text-white/30 text-xs italic">Tim UREEKA</span>
+                                    <span class="text-slate-400 text-xs italic">UREEKA Team</span>
                                 @endif
                             </div>
                         </div>

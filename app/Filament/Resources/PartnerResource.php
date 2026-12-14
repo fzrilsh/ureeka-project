@@ -42,7 +42,7 @@ class PartnerResource extends Resource
                         ->required(),
                     DatePicker::make('partnership_end')
                         ->label('Partnership End')
-                        ->helperText('Kosongkan jika kontrak berjalan selamanya (Ongoing)'),
+                        ->helperText('Leave blank if the partnership is ongoing.'),
                     Toggle::make('is_active')
                         ->default(true),
                 ])->columns(2),
@@ -67,12 +67,10 @@ class PartnerResource extends Resource
                     ->date()
                     ->placeholder('Ongoing')
                     ->badge()
-                    ->color(fn ($state) => $state == null ? 'success' : 'gray'),
+                    ->color(fn ($state) => $state === null ? 'success' : 'gray'),
                 ToggleColumn::make('is_active'),
             ])
-            ->filters([
-                //
-            ])
+            ->filters([])
             ->actions([
                 Tables\Actions\EditAction::make(),
             ])
@@ -85,9 +83,7 @@ class PartnerResource extends Resource
 
     public static function getRelations(): array
     {
-        return [
-            //
-        ];
+        return [];
     }
 
     public static function getPages(): array

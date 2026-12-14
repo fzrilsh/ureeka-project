@@ -89,7 +89,7 @@ class NewsResource extends Resource
     {
         return $table
             ->columns([
-                ImageColumn::make('thumbnail_url')
+                ImageColumn::make('thumbnail_path')
                     ->label('Thumbnail')
                     ->height(60),
                 TextColumn::make('title')
@@ -126,9 +126,7 @@ class NewsResource extends Resource
 
     public static function getRelations(): array
     {
-        return [
-            //
-        ];
+        return [];
     }
 
     public static function getPages(): array

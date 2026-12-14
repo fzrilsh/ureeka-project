@@ -36,12 +36,12 @@ class DivisionResource extends Resource
                         ->relationship('parent', 'name')
                         ->searchable()
                         ->preload()
-                        ->helperText('Pilih divisi atasan (misal: DPI adalah parent dari Software Team). Kosongkan jika ini adalah parentnya'),
+                        ->helperText('Select the parent division (e.g. DPI is the parent of Software Team). Leave blank for top-level divisions.'),
                     TextInput::make('level')
                         ->numeric()
                         ->default(1)
                         ->required()
-                        ->helperText('Urutan kedalaman (1, 2, dst)'),
+                        ->helperText('Hierarchy depth order (1, 2, etc.)'),
                 ])->columns(2),
             ]);
     }
@@ -66,9 +66,7 @@ class DivisionResource extends Resource
                     ->counts('members')
                     ->label('Total Members'),
             ])
-            ->filters([
-                //
-            ])
+            ->filters([])
             ->actions([
                 Tables\Actions\EditAction::make(),
             ])
@@ -81,9 +79,7 @@ class DivisionResource extends Resource
 
     public static function getRelations(): array
     {
-        return [
-            //
-        ];
+        return [];
     }
 
     public static function getPages(): array

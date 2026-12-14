@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\NewsStatus;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -17,6 +18,11 @@ class News extends Model
     protected $casts = [
         'status' => NewsStatus::class,
     ];
+
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query->where('status', NewsStatus::PUBLISHED);
+    }
 
     public function category(): BelongsTo
     {

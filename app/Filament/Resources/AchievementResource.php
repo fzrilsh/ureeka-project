@@ -2,10 +2,10 @@
 
 namespace App\Filament\Resources;
 
+use App\Enums\AchievementLevel;
 use App\Filament\Resources\AchievementResource\Pages;
 use App\Models\Achievement;
 use Filament\Forms\Components\DatePicker;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -13,7 +13,6 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
-use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -49,29 +48,24 @@ class AchievementResource extends Resource
                         ->preload()
                         ->searchable()
                         ->columnSpanFull()
-                        ->helperText('Pilih anggota tim yang meraih penghargaan ini.'),
+                        ->helperText('Select team members who earned this achievement.'),
                     Textarea::make('description')
                         ->rows(4)
                         ->columnSpanFull(),
                     Select::make('level')
-                        ->options([
-                            'international' => 'International Level',
-                            'national' => 'National Level',
-                            'regional' => 'Regional Level',
-                            'local' => 'Local / University Level',
-                        ])
+                        ->options(AchievementLevel::class)
                         ->required()
-                        ->default('national')
-                        ->label('Tingkat Kompetisi'),
+                        ->default(AchievementLevel::NATIONAL)
+                        ->label('Competition Level'),
                     TextInput::make('category')
-                        ->placeholder('Contoh: Web Technologies')
+                        ->placeholder('e.g. Web Technologies')
                         ->maxLength(255)
-                        ->label('Kategori Lomba'),
+                        ->label('Category'),
                     TextInput::make('event_url')
                         ->url()
                         ->placeholder('https://worldskills.org')
                         ->maxLength(255)
-                        ->label('Link Website Resmi (Opsional)'),
+                        ->label('Official Website URL (Optional)'),
                 ])->columns(2),
             ]);
     }
@@ -95,22 +89,12 @@ class AchievementResource extends Resource
                     ->badge(),
                 TextColumn::make('level')
                     ->badge()
-                    ->color(fn(string $state): string => match ($state) {
-                        'international' => 'info',
-                        'national' => 'danger',
-                        'regional' => 'success',
-                        'local' => 'gray',
-                        default => 'primary',
-                    })
-                    ->formatStateUsing(fn(string $state): string => ucfirst($state))
                     ->searchable(),
                 TextColumn::make('category')
                     ->searchable()
                     ->toggleable(isToggledHiddenByDefault: false),
             ])
-            ->filters([
-                //
-            ])
+            ->filters([])
             ->actions([
                 Tables\Actions\EditAction::make(),
             ])
@@ -123,9 +107,7 @@ class AchievementResource extends Resource
 
     public static function getRelations(): array
     {
-        return [
-            //
-        ];
+        return [];
     }
 
     public static function getPages(): array

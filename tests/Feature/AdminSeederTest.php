@@ -21,5 +21,9 @@ class AdminSeederTest extends TestCase
         ]);
 
         $this->assertDatabaseCount('admins', 1);
+
+        $this->seed(FilamentAdminSeeder::class);
+
+        $this->assertDatabaseCount('admins', 1);
     }
 }

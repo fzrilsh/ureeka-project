@@ -66,17 +66,15 @@ class NewsCategoryResource extends Resource
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
-            ->filters([
-                //
-            ])
+            ->filters([])
             ->actions([
                 Tables\Actions\EditAction::make(),
                 DeleteAction::make()->before(function (NewsCategory $record, DeleteAction $action) {
                     if ($record->news()->count() > 0) {
                         Notification::make()
                             ->warning()
-                            ->title('Tidak bisa dihapus!')
-                            ->body('Kategori ini masih memiliki artikel berita. Pindahkan atau hapus beritanya terlebih dahulu.')
+                            ->title('Cannot delete category')
+                            ->body('This category still has news articles. Reassign or delete those articles first.')
                             ->send();
 
                         $action->cancel();
@@ -92,9 +90,7 @@ class NewsCategoryResource extends Resource
 
     public static function getRelations(): array
     {
-        return [
-            //
-        ];
+        return [];
     }
 
     public static function getPages(): array

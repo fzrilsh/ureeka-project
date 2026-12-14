@@ -6,20 +6,21 @@ use App\Models\Achievement;
 use App\Models\Division;
 use App\Models\News;
 use App\Models\Partner;
+use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function index()
+    public function index(): View
     {
-        $partners = Partner::where('is_active', true)->get();
+        $partners = Partner::active()->get();
 
         $divisions = Division::with(['members' => function ($query) {
-            $query->where('is_active', true)
+            $query->active()
                 ->orderBy('is_leader', 'desc')
                 ->orderBy('name', 'asc');
         }])
             ->whereHas('members', function ($query) {
-                $query->where('is_active', true);
+                $query->active();
             })
             ->orderBy('level', 'asc')
             ->orderBy('created_at', 'asc')
@@ -31,13 +32,13 @@ class HomeController extends Controller
             ->get();
 
         $latestNews = News::with(['category', 'authors'])
-            ->where('status', 'published')
+            ->published()
             ->orderBy('created_at', 'desc')
             ->take(3)
             ->get();
 
         $popularNews = News::with(['category', 'authors'])
-            ->where('status', 'published')
+            ->published()
             ->inRandomOrder()
             ->take(2)
             ->get();

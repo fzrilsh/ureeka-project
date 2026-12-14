@@ -21,7 +21,6 @@ use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
-use Symfony\Component\Clock\DatePoint;
 
 class MemberResource extends Resource
 {
@@ -66,7 +65,7 @@ class MemberResource extends Resource
                 ])->columnSpan(['lg' => 2]),
 
                 Group::make()->schema([
-                    Section::make('media')->schema([
+                    Section::make('Media')->schema([
                         FileUpload::make('photo_path')
                             ->image()
                             ->imageEditor()
@@ -86,7 +85,7 @@ class MemberResource extends Resource
                             ->default(true)
                             ->inline(false),
                         DatePicker::make('join_date')
-                            ->default(fn () => (new DatePoint)->format('Y-m-d'))
+                            ->default(fn () => now()->toDateString())
                             ->required(),
                     ]),
                 ])->columnSpan(['lg' => 1]),
@@ -97,7 +96,7 @@ class MemberResource extends Resource
     {
         return $table
             ->columns([
-                ImageColumn::make('photo_url')
+                ImageColumn::make('photo_path')
                     ->label('Photo')
                     ->height(80)
                     ->defaultImageUrl(url('https://ui-avatars.com/api/?name=Member&color=7F9CF5&background=EBF4FF')),
@@ -135,9 +134,7 @@ class MemberResource extends Resource
 
     public static function getRelations(): array
     {
-        return [
-            //
-        ];
+        return [];
     }
 
     public static function getPages(): array
