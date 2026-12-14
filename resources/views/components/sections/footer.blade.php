@@ -26,20 +26,29 @@
                 </p>
             </div>
 
-            <div class="md:col-span-3">
+            <div class="md:col-span-2">
                 <h4 class="text-slate-400 mb-6 font-medium">Main Site</h4>
                 <ul class="space-y-4 font-bold text-white">
-                    <li><a href="{{ route('home') }}" class="hover:text-ureeka-yellow transition-colors">Home</a></li>
-                    <li><a href="{{ route('news.index') }}" class="hover:text-ureeka-yellow transition-colors">News</a></li>
-                    <li><a href="{{ route('home') }}#members" class="hover:text-ureeka-yellow transition-colors">Members</a></li>
-                    <li><a href="{{ route('achievements.index') }}" class="hover:text-ureeka-yellow transition-colors">Achievements</a></li>
+                    <li><a href="#news" class="hover:text-ureeka-yellow transition-colors">News</a></li>
+                    <li><a href="#members" class="hover:text-ureeka-yellow transition-colors">Members</a></li>
+                    <li><a href="#achievements" class="hover:text-ureeka-yellow transition-colors">Achievements</a></li>
                 </ul>
             </div>
 
-            <div class="md:col-span-4">
-                <h4 class="text-slate-400 mb-6 font-medium">Connect</h4>
+            <div class="md:col-span-2">
+                <h4 class="text-slate-400 mb-6 font-medium">Community Center</h4>
                 <ul class="space-y-4 font-bold text-white">
-                    <li><a href="https://instagram.com/ureeka_binus" target="_blank" rel="noopener noreferrer" class="hover:text-ureeka-yellow transition-colors">Instagram (@ureeka_binus)</a></li>
+                    <li><a href="#" class="hover:text-ureeka-yellow transition-colors">Events & Workshops</a></li>
+                    <li><a href="#" class="hover:text-ureeka-yellow transition-colors">Gallery</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-3">
+                <h4 class="text-slate-400 mb-6 font-medium">Other Links</h4>
+                <ul class="space-y-4 font-bold text-white">
+                    <li><a href="#" class="hover:text-ureeka-yellow transition-colors">Join UREEKA</a></li>
+                    <li><a href="#" class="hover:text-ureeka-yellow transition-colors">Partner Relationship</a></li>
+                    <li><a href="#" class="hover:text-ureeka-yellow transition-colors">FAQ</a></li>
                 </ul>
             </div>
         </div>
@@ -50,8 +59,7 @@
             </p>
 
             <div class="flex items-center">
-                <a href="https://instagram.com/ureeka_binus" target="_blank" rel="noopener noreferrer"
-                    aria-label="UREEKA on Instagram"
+                <a href="https://instagram.com/ureeka_binus" target="_blank"
                     class="text-white hover:text-ureeka-orange transition-colors">
                     <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path fill-rule="evenodd"

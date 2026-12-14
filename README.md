@@ -43,7 +43,7 @@ database/
 └── seeders/                # DatabaseSeeder and FilamentAdminSeeder
 resources/
 ├── css/                    # Tailwind CSS entry and custom animations
-├── js/                     # Navbar, clipboard sharing, and scroll reveal scripts
+├── js/                     # Vite entrypoint, Axios, and Anime.js setup
 └── views/                  # Layouts, section components, and page templates
 routes/
 ├── web.php                 # Public routes

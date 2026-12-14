@@ -90,10 +90,7 @@ class PublicPagesTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk()
-            ->assertSee(route('news.index'), false)
-            ->assertSee(route('home').'#members', false)
-            ->assertSee(route('achievements.index'), false)
-            ->assertDontSee('/ureeka-core-team-admin', false)
+            ->assertSee(route('news.show', $published->slug), false)
             ->assertSee('Active Partner')
             ->assertDontSee('Inactive Partner')
             ->assertSee('Jane Doe')

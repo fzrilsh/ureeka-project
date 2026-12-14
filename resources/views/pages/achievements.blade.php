@@ -41,12 +41,12 @@
                     <select name="level" onchange="this.form.submit()"
                         class="w-full md:min-w-[160px] px-4 py-3 pr-10 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-ureeka-orange appearance-none cursor-pointer font-medium text-slate-600 transition-all">
                         <option value="">All Levels</option>
-                        @foreach (\App\Enums\AchievementLevel::cases() as $levelOption)
-                            <option value="{{ $levelOption->value }}"
-                                {{ request('level') === $levelOption->value ? 'selected' : '' }}>
-                                {{ str_replace(' Level', '', $levelOption->getLabel()) }}
-                            </option>
-                        @endforeach
+                        <option value="international" {{ request('level') == 'international' ? 'selected' : '' }}>
+                            International</option>
+                        <option value="national" {{ request('level') == 'national' ? 'selected' : '' }}>National
+                        </option>
+                        <option value="regional" {{ request('level') == 'regional' ? 'selected' : '' }}>Regional
+                        </option>
                     </select>
                     <div class="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none">
                         <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -86,7 +86,13 @@
 
             @forelse($achievements as $achievement)
                 @php
-                    $badgeStyle = $achievement->level->badgeClasses();
+                    $levelColors = [
+                        'international' => 'bg-blue-50 text-blue-600 border-blue-100',
+                        'national' => 'bg-red-50 text-red-600 border-red-100',
+                        'regional' => 'bg-green-50 text-green-600 border-green-100',
+                        'local' => 'bg-slate-100 text-slate-600 border-slate-200',
+                    ];
+                    $badgeStyle = $levelColors[$achievement->level->value] ?? $levelColors['national'];
                 @endphp
 
                 <div
@@ -96,7 +102,7 @@
                         <div class="flex flex-wrap items-center gap-3 mb-5 relative z-10">
                             <span
                                 class="px-3 py-1 {{ $badgeStyle }} text-xs font-bold uppercase tracking-wider rounded-full border">
-                                {{ $achievement->level->getLabel() }}
+                                {{ ucfirst($achievement->level->value) }} Level
                             </span>
                             <span class="text-sm font-medium text-slate-400">
                                 Organized by {{ $achievement->organizer ?? 'UREEKA' }}
@@ -114,9 +120,9 @@
 
                         @if ($achievement->event_url)
                             <div class="mt-auto relative z-10">
-                                <a href="{{ $achievement->event_url }}" target="_blank" rel="noopener noreferrer"
+                                <a href="{{ $achievement->event_url }}" target="_blank"
                                     class="inline-flex items-center gap-2 text-ureeka-orange font-bold hover:text-[#e66200] transition-colors">
-                                    Visit competition page
+                                    Know well this competition
                                     <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none"
                                         stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -155,7 +161,7 @@
                                         {{ $achievement->performance }}</h4>
                                     <p class="text-ureeka-yellow font-medium text-sm">
                                         {{ $achievement->category ?? 'General' }} •
-                                        {{ $achievement->date->format('Y') }}
+                                        {{ \Carbon\Carbon::parse($achievement->date)->format('Y') }}
                                     </p>
                                 </div>
                             </div>
@@ -211,4 +217,35 @@
 
         </div>
     </section>
+
+    <x-slot:scripts>
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const navbar = document.getElementById('navbar');
+                const counter = document.getElementById('counter');
+                if (!navbar || !counter) return;
+
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > counter.offsetTop) {
+                        navbar.classList.remove('-translate-y-full');
+                        navbar.classList.add('translate-y-0');
+                    } else {
+                        navbar.classList.add('-translate-y-full');
+                        navbar.classList.remove('translate-y-0');
+                    }
+                });
+
+                const links = [...document.querySelectorAll('#navbar a')].filter(e => e.href.includes('#'))
+                links.forEach(element => {
+                    const target = element.href.split('#')[1]
+                    if (target) {
+                        element.onclick = function(event) {
+                            event.preventDefault()
+                            location.href = `/#${target}`
+                        }
+                    }
+                });
+            });
+        </script>
+    </x-slot:scripts>
 </x-layouts.app>

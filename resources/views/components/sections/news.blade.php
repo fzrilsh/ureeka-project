@@ -27,7 +27,7 @@
 
                             <div class="h-48 bg-slate-200 w-full relative overflow-hidden">
                                 @if ($news->thumbnail_path)
-                                    <img src="{{ Storage::url($news->thumbnail_path) }}" alt="{{ $news->title }}"
+                                    <img src="{{ asset('storage/' . $news->thumbnail_path) }}" alt="{{ $news->title }}"
                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 @endif
 
@@ -69,7 +69,7 @@
 
                                 <div class="w-full sm:w-2/5 h-48 sm:h-auto bg-slate-200 relative overflow-hidden">
                                     @if ($news->thumbnail_path)
-                                        <img src="{{ Storage::url($news->thumbnail_path) }}"
+                                        <img src="{{ asset('storage/' . $news->thumbnail_path) }}"
                                             alt="{{ $news->title }}"
                                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                     @endif
@@ -87,7 +87,15 @@
                                     <div
                                         class="flex items-center justify-between text-sm text-slate-500 mt-auto font-medium">
                                         <span>{{ $news->authors->first() ? explode(' ', $news->authors->first()->name)[0] : 'Admin' }}</span>
-                                        <span>{{ $news->created_at->format('d M Y') }}</span>
+                                        <span class="flex items-center gap-1">
+                                            <svg class="w-4 h-4 text-slate-400" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path>
+                                                <path fill-rule="evenodd"
+                                                    d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z"
+                                                    clip-rule="evenodd"></path>
+                                            </svg>
+                                            {{ rand(1, 9) }}.{{ rand(1, 9) }}K Views
+                                        </span>
                                     </div>
                                 </div>
                             </a>

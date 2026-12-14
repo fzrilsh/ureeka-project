@@ -13,7 +13,7 @@
                     class="text-transparent bg-clip-text bg-gradient-to-r from-ureeka-orange to-[#e66200]">Insights</span>
             </h1>
             <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
-                Latest news, technical articles, and project stories from UREEKA.
+                Temukan berita terbaru, wawasan teknologi, dan dokumentasi perjalanan luar biasa dari tim UREEKA.
             </p>
         </div>
     </section>
@@ -30,14 +30,14 @@
                 </div>
                 <input type="text" name="search" value="{{ request('search') }}" onchange="this.form.submit()"
                     class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-ureeka-orange transition-all font-medium text-slate-700 placeholder-slate-400"
-                    placeholder="Search articles...">
+                    placeholder="Cari artikel...">
             </div>
 
             <div class="flex gap-3 w-full md:w-auto">
                 <div class="relative w-full md:w-auto">
                     <select name="category" onchange="this.form.submit()"
                         class="w-full md:min-w-[200px] px-4 py-3 pr-10 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-ureeka-orange appearance-none cursor-pointer font-medium text-slate-600 transition-all">
-                        <option value="">All Categories</option>
+                        <option value="">Semua Kategori</option>
                         @foreach ($categories as $cat)
                             <option value="{{ $cat->slug }}"
                                 {{ request('category') == $cat->slug ? 'selected' : '' }}>
@@ -167,7 +167,7 @@
                                         class="text-slate-400 text-xs font-medium">{{ $item->created_at->format('d F Y') }}</span>
                                     <span
                                         class="text-ureeka-orange text-xs font-bold flex items-center gap-1 group-hover:gap-2 transition-all">
-                                        Read
+                                        Baca
                                         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                 d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
@@ -189,8 +189,8 @@
                                 </path>
                             </svg>
                         </div>
-                        <h3 class="text-2xl font-bold text-ureeka-purple-900 mb-2">No articles found</h3>
-                        <p class="text-slate-500">Try adjusting your category filter or search terms.</p>
+                        <h3 class="text-2xl font-bold text-ureeka-purple-900 mb-2">Belum Ada Artikel</h3>
+                        <p class="text-slate-500">Coba ubah filter kategori atau kata kunci pencarianmu.</p>
                     </div>
                 @endforelse
             </div>
